@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    text-align: center;
+    color: white;
+    background: #101020 url("images/star-background.png") center / cover no-repeat;
+  }
+
+
+.scene {
+  position: relative;
+  width: 80%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.planet {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 51.5% 52%;
+  animation: rotation 18s linear infinite;
+}
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scene h1 {
+  position: absolute;
+  left: 51.5%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  white-space: nowrap;
+  font-size: clamp(20px, 5vw, 36px);
+  text-shadow: 2px 2px 4px #000;
+}
+</style>
+<head>
+  <meta charset="UTF-8">
+  <title>My First Page</title>
+</head>
+<body>
+  <div class="scene">
+    <img class="planet"
+         src="images/snowdin-planet.png"
+         alt="Снежная планета с домиками и героями">
+    <h1>Hello, World!</h1>
+  </div>
+  <script>
+  const planet = document.querySelector(".planet");
+  const title = document.querySelector(".scene h1");
+
+  planet.addEventListener("click", () => {
+    if (title.textContent === "Hello, World!") {
+      title.textContent = "Привет, мир!";
+      title.lang = "ru";
+    } else {
+      title.textContent = "Hello, World!";
+      title.lang = "en";
+    }
+  });
+</script>
+</body>
+</html>
