@@ -65,11 +65,22 @@ pointer-events: none;
          alt="Снежная планета с домиками и героями">
     <h1>Hello, World!</h1>
   </div>
+  <!-- Загружаем музыку при первом нажатии на планету. -->
+  <audio id="background-music" src="images/Undertale.mp3" preload="none"></audio>
   <script>
   const planet = document.querySelector(".planet");
   const title = document.querySelector(".scene h1");
 
+  const music = document.querySelector("#background-music");
+
   planet.addEventListener("click", () => {
+    // Запускаем музыку по нажатию. Пока она играет, повторное нажатие её не прерывает.
+    if (music.paused) {
+      music.play().catch((error) => {
+        console.warn("Не удалось воспроизвести музыку.", error);
+      });
+    }
+
     if (title.textContent === "Hello, World!") {
       title.textContent = "Привет, мир!";
       title.lang = "ru";
